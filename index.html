@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>AtmosLive Weather</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="header">
+    <h1 class="logo">🌤 AtmosLive</h1>
+    <nav class="navbar">
+      <ul>
+        <li class="nav-link active" data-page="home">Home</li>
+        <li class="nav-link" data-page="alerts">Alerts</li>
+        <li class="nav-link" data-page="map">Weather Map</li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="home" class="page active-page">
+    <div class="container">
+      
+      <div class="weather-input">
+        <h3>Enter City</h3>
+        <input class="city-input" type="text" placeholder="Delhi, London, Tokyo">
+        <button class="search-btn">Search</button>
+        <div class="temp-toggle">
+          <span id="celsius" class="active">°C</span> |
+          <span id="fahrenheit">°F</span>
+        </div>
+        <button class="location-btn">
+          Use Current Location
+        </button>
+        <h3 class="recent-title">⭐ Recent Searches</h3>
+        <ul class="search-history"></ul>
+      </div>
+
+      <div class="weather-data">
+        <div class="current-weather"></div>
+        <div class="extra-info"></div>
+
+        <div class="hourly-forecast">
+          <h2>Hourly Forecast</h2>
+          <ul class="hourly-cards"></ul>
+        </div>
+
+        <div class="days-forecast">
+          <h2>5 Day Forecast</h2>
+          <ul class="weather-cards"></ul>
+        </div>
+
+        <div class="weather-chart">
+          <h2>Temperature Trend</h2>
+          <canvas id="tempChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="alerts" class="page">
+    <div class="container">
+      <h2>Weather Alerts</h2>
+      <div class="alert-box" id="alertBox">
+        No alerts
+      </div>
+    </div>
+  </div>
+
+  <div id="map" class="page">
+    <div class="container map-container">
+      <div class="map-left">
+        <h2>Weather Map</h2>
+        <div id="weatherMap"></div>
+      </div>
+      <div class="map-right">
+        <h2>Map Data</h2>
+        <div class="map-info">
+          Map info loading...
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
